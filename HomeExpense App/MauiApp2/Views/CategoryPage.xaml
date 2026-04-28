@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Name="CategoryPageRoot"
+             x:Class="MauiApp2.CategoryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Manage Categories"
+             BackgroundColor="#f8f8f8">
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="20">
+
+                <Label FontAttributes="Bold"
+                       FontSize="22"
+                       Text="Add New Category"
+                       TextColor="#333" />
+
+                <Entry BackgroundColor="White"
+                       ClearButtonVisibility="WhileEditing"
+                       FontSize="16"
+                       HeightRequest="50"
+                       Keyboard="Text"
+                       Placeholder="Enter category name"
+                       PlaceholderColor="#999"
+                       Text="{Binding NewCategory.Name}"
+                       TextColor="Black" />
+
+                <Button BackgroundColor="#4CAF50"
+                        Command="{Binding AddCategoryCommand}"
+                        CornerRadius="20"
+                        FontSize="16"
+                        HeightRequest="45"
+                        Text="➕ Add Category"
+                        TextColor="White" />
+
+                <BoxView Margin="0,10"
+                         BackgroundColor="#ccc"
+                         HeightRequest="1" />
+
+                <Label FontAttributes="Bold"
+                       FontSize="20"
+                       Text="Saved Categories"
+                       TextColor="#333" />
+
+                <CollectionView ItemsSource="{Binding CategoryList}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,5"
+                                    Padding="10"
+                                    BackgroundColor="White"
+                                    Stroke="#e0e0e0"
+                                    StrokeShape="RoundRectangle 16">
+
+                                <Grid ColumnDefinitions="*,Auto" VerticalOptions="Center">
+
+                                    <Label FontSize="16"
+                                           Text="{Binding Name}"
+                                           TextColor="#444"
+                                           VerticalOptions="Center" />
+
+                                    <Button Grid.Column="1"
+                                            BackgroundColor="Transparent"
+                                            Command="{Binding BindingContext.DeleteCategoryCommand, Source={x:Reference Name=CategoryPageRoot}}"
+                                            CommandParameter="{Binding .}"
+                                            FontSize="16"
+                                            Text="🗑"
+                                            TextColor="#f44336" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid BackgroundColor="#00000066"
+              HorizontalOptions="FillAndExpand"
+              IsVisible="{Binding IsBusy}"
+              VerticalOptions="FillAndExpand"
+              ZIndex="999">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 Spacing="10"
+                                 VerticalOptions="Center">
+                <ActivityIndicator HeightRequest="50"
+                                   IsRunning="True"
+                                   WidthRequest="50"
+                                   Color="Blue" />
+                <Label FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       Text="Loading..."
+                       TextColor="Blue" />
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

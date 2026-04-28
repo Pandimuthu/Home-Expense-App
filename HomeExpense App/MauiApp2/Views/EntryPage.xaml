@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiApp2.EntryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             Title="Add Home Expense"
+             BackgroundColor="#f9f9f9">
+    <Grid Padding="20"
+          RowDefinitions="*,auto"
+          RowSpacing="10">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Margin="0,10" Spacing="15">
+                <Label FontAttributes="Bold"
+                       FontSize="16"
+                       Text="Expense Title"
+                       TextColor="#333" />
+                <Entry x:Name="xTitleEntry"
+                       BackgroundColor="White"
+                       ClearButtonVisibility="WhileEditing"
+                       FontSize="16"
+                       HeightRequest="45"
+                       Placeholder="Enter expense title"
+                       PlaceholderColor="#aaa"
+                       Text="{Binding ExpenseModel.Title, Mode=TwoWay}"
+                       TextColor="#222" />
+
+                <Label FontAttributes="Bold"
+                       FontSize="16"
+                       Text="Amount"
+                       TextColor="#333" />
+                <Entry x:Name="AmountEntry"
+                       BackgroundColor="White"
+                       ClearButtonVisibility="WhileEditing"
+                       FontSize="16"
+                       HeightRequest="45"
+                       Keyboard="Numeric"
+                       Placeholder="e.g. 150.00"
+                       PlaceholderColor="#aaa"
+                       Text="{Binding ExpenseModel.Amount, Mode=TwoWay}"
+                       TextColor="#222" />
+
+                <Label FontAttributes="Bold"
+                       FontSize="16"
+                       Text="Category"
+                       TextColor="#333" />
+                <Picker x:Name="CategoryPicker"
+                        Title="Select Category"
+                        BackgroundColor="White"
+                        FontSize="16"
+                        HeightRequest="45"
+                        ItemDisplayBinding="{Binding Name}"
+                        ItemsSource="{Binding CategoryList}"
+                        SelectedItem="{Binding SelectedCategory, Mode=TwoWay}"
+                        TextColor="#222" />
+
+                <Label FontAttributes="Bold"
+                       FontSize="16"
+                       Text="Purchase Date"
+                       TextColor="#333" />
+                <DatePicker x:Name="ExpenseDatePicker"
+                            BackgroundColor="White"
+                            Date="{Binding ExpenseModel.PurchaseDate, Mode=TwoWay}"
+                            FontSize="16"
+                            HeightRequest="45"
+                            TextColor="#222" />
+
+                <Label FontAttributes="Bold"
+                       FontSize="16"
+                       Text="Comments"
+                       TextColor="#333" />
+                <Editor x:Name="Comments"
+                        AutoSize="TextChanges"
+                        BackgroundColor="White"
+                        FontSize="16"
+                        HeightRequest="80"
+                        Placeholder="Enter any notes..."
+                        PlaceholderColor="#aaa"
+                        Text="{Binding ExpenseModel.Comments, Mode=TwoWay}"
+                        TextColor="#222" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+        <Grid Grid.Row="1"
+              Padding="0,10,0,10"
+              ColumnSpacing="10"
+              HorizontalOptions="FillAndExpand">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0"
+                    BackgroundColor="#4CAF50"
+                    Clicked="OnSavedClickedAsync"
+                    CornerRadius="20"
+                    FontSize="16"
+                    HeightRequest="45"
+                    Text="Save"
+                    TextColor="White" />
+
+            <Button Grid.Column="1"
+                    BackgroundColor="#f44336"
+                    Clicked="OnCancelClickedAsync"
+                    CornerRadius="20"
+                    FontSize="16"
+                    HeightRequest="45"
+                    Text="Cancel"
+                    TextColor="White" />
+        </Grid>
+    </Grid>
+</ContentPage>

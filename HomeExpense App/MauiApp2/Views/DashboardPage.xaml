@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MauiApp2.DashboardPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:chart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+             xmlns:local="clr-namespace:MauiApp2.Converters"
+             Title="Dashboard"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <local:InverseBoolConverter x:Key="oppositeBoolConverter" />
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!--  Header Section  -->
+        <Border Grid.Row="0"
+                Margin="20,0,20,10"
+                Padding="20"
+                Background="{StaticResource HeaderGradient}"
+                HeightRequest="150"
+                HorizontalOptions="Fill"
+                Stroke="#30FFFFFF"
+                StrokeShape="RoundRectangle 15"
+                VerticalOptions="Start">
+            <VerticalStackLayout HorizontalOptions="Center"
+                                 Spacing="6"
+                                 VerticalOptions="Center">
+                <Label Style="{StaticResource HeaderLabelStyle}">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Total Spent in " TextColor="{StaticResource PrimaryTextColor}" />
+                            <Span FontAttributes="Bold"
+                                  FontSize="20"
+                                  Text="{Binding CurrentMonthLabel}"
+                                  TextColor="White" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+                <Label Style="{StaticResource HeaderAmountStyle}" Text="{Binding AnimatedTotalSpent}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!--  Content Section  -->
+        <Grid Grid.Row="1"
+              Padding="20,0,20,0"
+              IsVisible="{Binding IsLoading, Converter={StaticResource oppositeBoolConverter}}"
+              RowDefinitions="*,*"
+              RowSpacing="8">
+
+            <!--  Top 5 Spending by Category (Half of screen)  -->
+            <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}">
+                <Grid>
+                    <Label Style="{StaticResource CardTitleStyle}" Text="Top 5 Spending by Category" />
+                    <Grid>
+                        <chart:SfCircularChart IsVisible="{Binding HasChartData}">
+                            <chart:SfCircularChart.Legend>
+                                <chart:ChartLegend IsVisible="True" Placement="Right" />
+                            </chart:SfCircularChart.Legend>
+
+                            <chart:PieSeries ExplodeOnTouch="True"
+                                             ExplodeRadius="8"
+                                             ItemsSource="{Binding CategoryChartData}"
+                                             ShowDataLabels="True"
+                                             XBindingPath="Category"
+                                             YBindingPath="Amount">
+                                <chart:PieSeries.DataLabelSettings>
+                                    <chart:CircularDataLabelSettings UseSeriesPalette="True" />
+                                </chart:PieSeries.DataLabelSettings>
+                            </chart:PieSeries>
+                        </chart:SfCircularChart>
+
+                        <Label FontAttributes="Italic"
+                               HorizontalOptions="Center"
+                               IsVisible="{Binding HasChartData, Converter={StaticResource oppositeBoolConverter}}"
+                               Style="{StaticResource SecondaryLabelStyle}"
+                               Text="No data available"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </Grid>
+            </Border>
+
+            <!--  Recent Transactions (Half of screen)  -->
+            <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}">
+                <VerticalStackLayout>
+                    <Label Style="{StaticResource CardTitleStyle}" Text="Recent Transactions" />
+
+                    <Grid Margin="0,5,0,0">
+                        <ListView BackgroundColor="Transparent"
+                                  HasUnevenRows="True"
+                                  ItemsSource="{Binding RecentExpenses}"
+                                  RowHeight="50"
+                                  SelectionMode="None"
+                                  SeparatorVisibility="Default">
+                            <ListView.ItemTemplate>
+                                <DataTemplate>
+                                    <ViewCell>
+                                        <Grid Padding="5" ColumnDefinitions="*,Auto">
+                                            <VerticalStackLayout>
+                                                <Label FontSize="14"
+                                                       Text="{Binding Title}"
+                                                       TextColor="{StaticResource PrimaryTextColor}" />
+                                                <Label Style="{StaticResource SecondaryLabelStyle}" Text="{Binding CategoryName}" />
+                                            </VerticalStackLayout>
+                                            <Label Grid.Column="1"
+                                                   FontAttributes="Bold"
+                                                   Text="{Binding Amount, StringFormat='₹{0:F2}'}"
+                                                   TextColor="DarkRed"
+                                                   VerticalOptions="Center" />
+                                        </Grid>
+                                    </ViewCell>
+                                </DataTemplate>
+                            </ListView.ItemTemplate>
+                        </ListView>
+
+                        <!--  Empty state  -->
+                        <Label HorizontalOptions="Center"
+                               IsVisible="{Binding HasNoExpenses}"
+                               Style="{StaticResource SecondaryLabelStyle}"
+                               Text="No expenses yet for this month."
+                               VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </Grid>
+
+        <!--  Floating Add Button  -->
+        <!--
+        <Button Grid.Row="2"
+                Margin="20"
+                BackgroundColor="#007AFF"
+                Command="{Binding AddExpenseCommand}"
+                CornerRadius="30"
+                FontAttributes="Bold"
+                FontSize="28"
+                HeightRequest="56"
+                HorizontalOptions="End"
+                Text="+"
+                TextColor="White"
+                VerticalOptions="End"
+                WidthRequest="56"
+                ZIndex="100" />-->
+
+        <Grid Grid.Row="1"
+              BackgroundColor="{StaticResource PageBackgroundColor}"
+              HorizontalOptions="Fill"
+              IsVisible="{Binding IsLoading}"
+              VerticalOptions="Fill"
+              ZIndex="10">
+            <ActivityIndicator HeightRequest="48"
+                               HorizontalOptions="Center"
+                               IsRunning="True"
+                               VerticalOptions="Center"
+                               WidthRequest="48"
+                               Color="{StaticResource Primary}" />
+            <Label Margin="0,60,0,0"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   Text="Loading..."
+                   TextColor="{StaticResource Primary}"
+                   VerticalOptions="Center" />
+        </Grid>
+    </Grid>
+</ContentPage>
